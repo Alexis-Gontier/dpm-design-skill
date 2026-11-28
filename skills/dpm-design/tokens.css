@@ -1,0 +1,170 @@
+/* =========================================================================
+   Stat-dashboard dark theme — pure CSS tokens (no Tailwind needed)
+   Values measured with getComputedStyle on the reference site (Nov 2026).
+   Import once:  <link rel="stylesheet" href="tokens.css">  then use var(--…)
+   ========================================================================= */
+
+/* Font: Plus Jakarta Sans 200–800 (only family used for UI) */
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200..800&display=swap");
+
+:root {
+  color-scheme: dark;
+
+  /* ---- Neutral scale "black-*" (0 = white, 900 = near black) ---------- */
+  --black-0:   #ffffff;
+  --black-100: #e8e8e8;   /* default body text */
+  --black-200: #cdcecf;   /* secondary text, card titles */
+  --black-300: #9b9c9e;   /* muted labels, column headers, deltas */
+  --black-400: #686b6e;   /* placeholders, subtle */
+  --black-500: #363a3d;   /* raised surface, switch track */
+  --black-600: #1a1d21;   /* surface / card / popover */
+  --black-700: #131619;   /* muted wells, table heads */
+  --black-800: #0d0f10;   /* page/section background, panels */
+  --black-900: #060708;   /* text on light fills */
+
+  /* ---- Accent scales ---------------------------------------------------- */
+  --purple-200: #deccfb;  /* hover tint base (used at 4–15% alpha) */
+  --purple-300: #bd9af8;
+  --purple-400: #9c67f4;
+  --purple-500: #7c35f1;
+  --purple-600: #5f18d4;
+  --purple-700: #47129f;
+
+  --blue-100: #ebedfc;
+  --blue-200: #d2d8f9;
+  --blue-300: #a6b0f2;    /* = primary */
+  --blue-400: #7989ec;
+  --blue-500: #4d62e5;
+  --blue-600: #3045c9;
+  --blue-700: #243497;
+  --blue-800: #1a2342;
+
+  --cyan-200: #e0f6fd;
+  --cyan-300: #c0edfb;
+  --cyan-400: #a1e4f9;    /* LP numbers (small) */
+  --cyan-500: #82dbf7;    /* LP numbers (large) */
+  --cyan-600: #65beda;
+  --cyan-700: #4c8fa4;
+  --cyan-800: #335f6d;
+
+  --yellow-200: #fff3d1;
+  --yellow-300: #ffe8a3;
+  --yellow-400: #ffdc75;  /* highlighted player names (pros) at 90% */
+  --yellow-500: #ffd147;
+  --yellow-600: #e2b42b;  /* rank #1 */
+  --yellow-700: #aa8720;
+  --yellow-800: #715a15;
+  --yellow-900: #392d0b;
+  --gold:       #ffd47d;  /* "premium" CTA fill */
+
+  --lime-500: #b6f09c;
+  --lime-800: #4d6a3f;
+  --green-600: #4ac97e;
+  --orange-600: #e26f20;  /* rank #3 */
+  --red-400: #ff5f57;
+  --red-600: #f03a38;
+  --red-soft: #f7665e;    /* loss text */
+
+  /* ---- Rank / tier colors (charts, gradients) --------------------------- */
+  --rank-iron: #9a9b9e;
+  --rank-bronze: #ca5e16;
+  --rank-silver: #e8e9e9;
+  --rank-gold: #ffd147;
+  --rank-platinum: #9fe4f9;
+  --rank-emerald: #4ac97f;
+  --rank-diamond: #7988ec;
+  --rank-master: #bd9bf8;
+  --rank-grandmaster: #f03b38;
+  --rank-challenger: #82dcf7;
+
+  /* ---- Semantic roles (mirror the shadcn names) ------------------------- */
+  --background: var(--black-800);
+  --foreground: #ffffff;
+  --card: var(--black-600);
+  --card-foreground: #ffffff;
+  --popover: var(--black-600);
+  --primary: var(--blue-300);
+  --primary-foreground: var(--black-900);
+  --secondary: var(--black-500);
+  --muted: var(--black-700);
+  --muted-foreground: var(--black-300);
+  --accent: var(--purple-200);
+  --accent-foreground: var(--black-900);
+  --destructive: var(--red-600);
+  --border: rgb(255 255 255 / 0.10);
+  --border-strong: rgb(255 255 255 / 0.20);
+  --input: rgb(255 255 255 / 0.15);
+  --ring: var(--blue-300);
+
+  /* ---- Translucent fills (the signature of the style) ------------------- */
+  --fill-ghost: rgb(255 255 255 / 0.06);      /* search bar, kbd, login btn */
+  --fill-ghost-hover: rgb(255 255 255 / 0.09);
+  --tint-hover: rgb(222 204 251 / 0.05);      /* purple-200/5: row hover, tiles */
+  --tint-row: rgb(222 204 251 / 0.08);        /* leaderboard row bg */
+  --tint-strong: rgb(222 204 251 / 0.10);     /* winrate track, active build tab */
+  --panel-glass: rgb(26 29 33 / 0.40);        /* black-600/40 home cards */
+  --card-glass: rgb(25 28 34 / 0.80);         /* + backdrop-filter: blur(12px) */
+  --table-head: rgb(255 255 255 / 0.04);
+  --row-divider: rgb(255 255 255 / 0.06);
+
+  /* ---- Typography ------------------------------------------------------- */
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --tracking-body: 0.15px;                    /* applied globally */
+  /* body scale (size / line-height) */
+  --text-bxs: 10px;  --lh-bxs: 14px;
+  --text-bs: 12px;   --lh-bs: 18px;
+  --text-bm: 14px;   --lh-bm: 20px;
+  --text-bl: 16px;   --lh-bl: 24px;
+  --text-bxl: 18px;  --lh-bxl: 28px;
+  /* heading scale */
+  --text-hxs: 20px;  --lh-hxs: 28px;
+  --text-hs: 24px;   --lh-hs: 32px;
+  --text-hm: 28px;   --lh-hm: 36px;
+  --text-hl: 32px;   --lh-hl: 40px;
+  --text-hxl: 36px;
+
+  /* ---- Radius (small! base 6px) ----------------------------------------- */
+  --radius: 6px;          /* cards, inputs, selects, segmented wrapper */
+  --radius-sm: 4px;       /* rows, badges, chips, segmented items, tabs */
+  --radius-lg: 8px;       /* search bar, tiles */
+  --radius-full: 9999px;  /* switch, avatar dots */
+
+  /* ---- Shadows & glows -------------------------------------------------- */
+  --shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.10), 0 1px 2px -1px rgb(0 0 0 / 0.10);
+  --glow-card-bar: 0 0 12px 0 rgb(222 204 251 / 0.10);   /* colored card footer bar */
+  --glow-strip-bar: 0 0 12px 0 rgb(222 204 251 / 0.32);  /* stat strip footer bar */
+  --glow-nav-indicator: inset 0 1px 0 0 rgb(255 255 255 / 0.4), 0 -1px 10px 1px rgb(1 106 255 / 0.7);
+  --inset-highlight: inset 0 1px 0 0 rgb(255 255 255 / 0.08);
+
+  /* ---- Gradients -------------------------------------------------------- */
+  --page-glow:
+    radial-gradient(60% 45% at 0% 70%, rgb(124 53 241 / 0.18), transparent 70%),
+    radial-gradient(50% 40% at 100% 75%, rgb(170 135 32 / 0.12), transparent 70%),
+    radial-gradient(70% 50% at 50% 100%, rgb(77 98 229 / 0.12), transparent 70%);
+  --grid-lines:
+    linear-gradient(rgb(255 255 255 / 0.55) 0.6px, transparent 0.6px),
+    linear-gradient(to right, rgb(255 255 255 / 0.55) 0.6px, transparent 0.6px);
+  --sheen: linear-gradient(100deg, transparent 28%, rgb(255 255 255 / 0.45) 50%, transparent 72%);
+  --row-gloss: linear-gradient(to bottom right, rgb(255 255 255 / 0.04), transparent 50%);
+  --fade-bottom: linear-gradient(to top, rgb(6 7 8 / 0.8), transparent);
+
+  /* ---- Motion ----------------------------------------------------------- */
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-indicator: cubic-bezier(0.32, 0.72, 0, 1);
+  --dur: 150ms;
+  --dur-hover: 200ms;
+}
+
+html { background: var(--black-800); }
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: var(--tracking-body);
+  color: var(--black-100);
+  background-color: var(--black-800);
+  background-image: var(--page-glow);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+}

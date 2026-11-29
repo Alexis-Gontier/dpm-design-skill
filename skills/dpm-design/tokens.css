@@ -64,6 +64,11 @@
   --red-400: #ff5f57;
   --red-600: #f03a38;
   --red-soft: #f7665e;    /* loss text */
+  --success: #4ac97e;     /* in-house win squares, open status */
+  --live: #ef4444;        /* live dot */
+  --trend-up: #c8f4b4;
+  --bronze: #f2a46a;      /* worst-streak tag */
+  --shadow-panel: 0 8px 9px 0 rgb(121 137 236 / 0.10);
 
   /* ---- Rank / tier colors (charts, gradients) --------------------------- */
   --rank-iron: #9a9b9e;

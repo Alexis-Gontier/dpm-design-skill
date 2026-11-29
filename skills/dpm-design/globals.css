@@ -162,6 +162,10 @@
   --color-red-400: #ff5f57;
   --color-red-600: #f03a38;
   --color-loss: #f7665e;
+  --color-success: #4ac97e;
+  --color-live: #ef4444;
+  --color-trend-up: #c8f4b4;
+  --color-bronze: #f2a46a;
 
   /* base color of the glass card; NOT named card-glass to avoid a clashing bg-card-glass utility */
   --color-glass-base: #191c22;

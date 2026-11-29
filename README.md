@@ -20,6 +20,7 @@ skills/dpm-design/
 │                   black-0..900 / purple / blue / cyan / yellow / gold palettes, text-bxs..text-hl)
 ├── components.md   specs for nav, Ctrl+K search, cards, tabs, segmented controls, selects,
 │                   chips, tierlist/leaderboard tables, stat strip, build page, charts, footer,
+│                   in-house app screens (queue, match found, profile hub, in-house ranking),
 │                   mapped to shadcn/Radix with hover, focus-visible and data-state styles
 └── example.html    standalone demo page built on tokens.css
 ```
@@ -43,7 +44,8 @@ npx skills add Alexis-Gontier/dpm-design-skill
 Or copy `skills/dpm-design/` into `.claude/skills/` (project) or
 `~/.claude/skills/` (personal). Claude loads it when you ask for a page that
 should look like dpm.lol or a similar dark esports stats dashboard (tierlist,
-champion build, leaderboard, profile, match history).
+champion build, leaderboard, profile, match history) or an in-house / custom-game
+queue app (queue card, match found, profile hub, in-house ranking).
 
 ## How it was built and tested
 
@@ -68,6 +70,7 @@ Final runs with the skill:
 | Leaderboard, plain HTML | ![](docs/screenshots/final-html-leaderboard-1440.png) | ![](docs/screenshots/final-html-leaderboard-390.png) |
 | Leaderboard, Next.js + shadcn | ![](docs/screenshots/final-next-leaderboard-1440.png) | ![](docs/screenshots/final-next-leaderboard-390.png) |
 | Champion build page, Next.js + shadcn | ![](docs/screenshots/final-next-build-1440.png) | ![](docs/screenshots/final-next-build-390.png) |
+| In-house app (landing, queue, match found, ranking), plain HTML | ![](docs/screenshots/inhouse-html-1440.png) | ![](docs/screenshots/inhouse-html-390.png) |
 | `example.html` | ![](docs/screenshots/example-1440.png) | ![](docs/screenshots/example-390.png) |
 
 All names and numbers in the screenshots are placeholders.
